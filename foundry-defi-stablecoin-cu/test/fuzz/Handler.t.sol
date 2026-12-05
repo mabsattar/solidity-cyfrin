@@ -14,5 +14,10 @@ contract Handler is Test {
         engine = _engine;
         dsc = _dsc;
     }
+
+    // redeem collateral
+    function depositCollateral(address collateral, uint256 amountCollateral) public {
+        engine.depositCollateral(collateral, amountCollateral);
+    }
 }
 
