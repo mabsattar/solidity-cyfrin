@@ -33,7 +33,7 @@ contract InvariantsTest is StdInvariant, Test {
         (,, weth, wbtc,) = config.activeNetworkConfig();
         // targetContract(address(engine));
         handler = new Handler(engine, dsc);
-	targetContract(address(handler))
+        targetContract(address(handler));
     }
 
     function invariant_protocolMustHaveMoreValueThanTotalSupply() public view {

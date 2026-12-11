@@ -11,14 +11,14 @@ contract Handler is Test {
     DSCEngine engine;
     DecentralizedStableCoin dsc;
     ERC20Mock weth;
-    ERCO20Mock wbtc;
+    ERC20Mock wbtc;
 
     constructor(DSCEngine _engine, DecentralizedStableCoin _dsc) {
         engine = _engine;
         dsc = _dsc;
 
-        address[] memory collateralTokens = dsce.getCollateralTokens();
-        weth = ERC20Mock(colltaeralTokens[0]);
+        address[] memory collateralTokens = engine.getCollateralTokens();
+        weth = ERC20Mock(collateralTokens[0]);
         wbtc = ERC20Mock(collateralTokens[1]);
     }
 
@@ -30,7 +30,7 @@ contract Handler is Test {
 
     // helper functions
 
-    function _getColltaeralFromSeed(uint256 colltaeralSeed) private view returns (ERC20Mock) {
+    function _getCollateralFromSeed(uint256 collateralSeed) private view returns (ERC20Mock) {
         if (collateralSeed % 2 == 0) {
             return weth;
         }
