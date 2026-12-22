@@ -49,6 +49,7 @@ contract InvariantsTest is StdInvariant, Test {
         console.log("totalWethUsdValue", totalWethUsdValue);
         console.log("totalWbtcUsdValue", totalWbtcUsdValue);
         console.log("totalProcotolSupply", totalProtocolSupply);
+        console.log("Times mint called", handler.timesMintIsCalled());
 
         assert(totalWethUsdValue + totalWbtcUsdValue >= totalProtocolSupply);
     }
