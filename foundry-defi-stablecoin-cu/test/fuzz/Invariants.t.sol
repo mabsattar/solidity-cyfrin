@@ -53,4 +53,9 @@ contract InvariantsTest is StdInvariant, Test {
 
         assert(totalWethUsdValue + totalWbtcUsdValue >= totalProtocolSupply);
     }
+
+    function invariant_gettersShouldNotRevert() public view {
+        engine.getLiquidationBonus();
+        engine.getPrecision();
+    }
 }
