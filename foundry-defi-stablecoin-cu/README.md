@@ -17,3 +17,8 @@
 -- Added a bunch of view functions
 
 1. What are our invariants/properties?
+
+
+1. Some proper oracle use
+2. Writing more test
+3. smart contract audit preparation
