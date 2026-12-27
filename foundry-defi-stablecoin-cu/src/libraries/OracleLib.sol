@@ -2,7 +2,7 @@
 
 pragma solidity ^0.8.18;
 
-import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/interaces/AggregatorV3Interface.sol";
+import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol";
 
 /*
  * @title OracleLib
@@ -15,6 +15,11 @@ import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/interaces/Agg
  */
 
 library OracleLib {
-
-    function stalePriceCheck()
+    function stalePriceCheck(AggregatorV3Interface priceFeed)
+        public
+        view
+        returns (uint80, int256, uint256, uint256, uint80)
+    {
+        priceFeed.latestRoundData();
+    }
 }
