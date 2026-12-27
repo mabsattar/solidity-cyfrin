@@ -57,5 +57,7 @@ contract InvariantsTest is StdInvariant, Test {
     function invariant_gettersShouldNotRevert() public view {
         engine.getLiquidationBonus();
         engine.getPrecision();
+        engine.getHealthFactor();
+        engine.getDsc();
     }
 }
