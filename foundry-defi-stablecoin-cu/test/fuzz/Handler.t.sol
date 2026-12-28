@@ -37,7 +37,9 @@ contract Handler is Test {
         }
         address sender = usersWithCollateralDeposited[addressSeed % usersWithCollateralDeposited.length];
         (uint256 totalDscMinted, uint256 collateralValueInUsd) = engine.getAccountInformation(sender);
-        uint256 maxDscToMint = (collateralValueInUsd / 2) - totalDscMinted;
+
+        int256 maxDscToMint = (int256(collateralValueInUsd) / 2) - int256(totalDscMinted);
+
         if (maxDscToMint < 0) {
             return;
         }
