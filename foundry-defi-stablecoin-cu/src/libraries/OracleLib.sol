@@ -15,11 +15,19 @@ import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/interfaces/Ag
  */
 
 library OracleLib {
-    function stalePriceCheck(AggregatorV3Interface priceFeed)
+    error OracleLib_StalePrice();
+    uint256 private constant TIMEOUT = 3 hours; // 3 * 60(mins) * 60(seconds) = 10800 seconds
+
+    function staleCheckLatestRoundData(AggregatorV3Interface priceFeed)
         public
         view
         returns (uint80, int256, uint256, uint256, uint80)
     {
-        priceFeed.latestRoundData();
+        (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound) =
+            priceFeed.latestRoundData();
+
+        uint256 secondsSince = block.timestamp - updatedAt;
+        if (secondsSince > TIMEOUT) revert OracleLib_StalePrice();
+        return (roundId, answer, startedAt, updatedAt, answeredInRound);
     }
 }
