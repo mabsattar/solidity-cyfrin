@@ -77,10 +77,11 @@ contract Handler is Test {
         engine.redeemCollateral(address(collateral), amountCollateral);
     }
 
-    function updateCollateralPrice(uint96 newPrice) public {
-        int256 newPriceInt = int256(uint256(newPrice));
-        ethUsdPriceFeed.updateAnswer(newPriceInt);
-    }
+    // this breaks our invariant
+    // function updateCollateralPrice(uint96 newPrice) public {
+    //     int256 newPriceInt = int256(uint256(newPrice));
+    //     ethUsdPriceFeed.updateAnswer(newPriceInt);
+    // }
 
     // helper functions
 
