@@ -2,10 +2,12 @@
 
 pragma solidity ^0.8.24;
 
-import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {IERC20, SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {MerkleProof} from "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
 
 contract MerkleAirdrop {
+    using SafeERC20 for IERC20;
+
     error MerkleAirdrop__InvalidProof();
 
     address[] claimers;
@@ -26,6 +28,6 @@ contract MerkleAirdrop {
             revert MerkleAirdrop__InvalidProof();
         }
         emit Claim(account, amount);
-        i_airdropToken.transfer(account, amount);
+        i_airdropToken.safeTransfer(account, amount);
     }
 }
